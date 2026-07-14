@@ -50,7 +50,8 @@ $peserta = [
     [
         'nama' => 'Redi',
         'umur' => 14,
-        'tinggi' =>"D",
+        'tinggi' => 120,
+        'kelas' => "D",
         'alamat' => 'alur',
     ],
     [
@@ -83,7 +84,38 @@ switch ($hari) {
         break;
 }
 
+function cekUmur($umur) 
+{
+    return ($umur >= 17) ? "Sudah memiliki KTP" : "Belum memiliki KTP";
+
+}
+
+function namaKelas($kelas){
+    switch ($kelas) {       
+        case "A":
+            return "Desain Grafis";
+            break;
+        case "B":
+            return "Junior Web Developer";
+            break;
+        case "C":
+            return "Cyber Security";
+            break;
+        case "D":
+             return "Bahasa Inggris";
+            break;
+        case "E":
+            return "Sysm Data";
+            break;
+        case "F":
+            return "AC Central";    
+            break;
+        default:
+            return "Jurusan/Kelas tidak terdaftar";
+    }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -119,51 +151,27 @@ switch ($hari) {
         </thead>
         <tbody>
         <?php foreach ($peserta as $index =>$p): ?>
-            <tr>
+            <>
                 <td><?= $index + 1 ?></td>
                 <td><?= $p['nama'] ?></td>
                 <td><?= $p['umur']?></td>
                 <td><?= $p['tinggi']?></td>
                 <td>
-                    <?php if($p['umur']>=17):?>
-                        Sudah memiliki KTP
-                    <?php else: ?>
-                        Belum memiliki KTP
-                        <?php endif?>
+                    <!--<?php if ($p['umur'] >= 17); ?> OPSI PERTAMA -->--
+                    
+                    <!-- <?php echo ($p['umur'] >= 17) ? 'Sudah memiliki KTP' : 'Belum memiliki KTP' ?> --> <!--OPSI  KEDUANYA SAMA -->
 
+                    <?php echo cekUmur($p['umur']);?> <!--pakai FUNCTION-->
+                    
                     <!-- <?php echo ($p['umur'] >=17) ? 'Sudah memiliki KTP' : 'Belum memiliki KTP'?> ----cara lain yg lebih cepat-->
 
                 </td>
-                <td>
-                    <?php 
-                    switch ( $p ['kelas']) {       
-                        case "A":
-                            echo "Desain Grafis";
-                            break;
-                        case "B":
-                            echo "Junior Web Developer";
-                            break;
-                        case "C":
-                            echo "Cyber Security";
-                            break;
-                        case "D":
-                            echo "Bahasa Inggris";
-                            break;
-                        case "E":
-                            echo "Sysm Data";
-                            break;
-                         case "F":
-                            echo "AC Central";    
-                            break;
-                        default:
-                             echo "Jurusan/Kelas tidak terdaftar";
-                        }
-                        ?>
+                <td>                              
+                <?php echo namaKelas ($p['kelas']);?>
                 </td>
-
-                <td><?= $p['alamat'] ?></td>
             </tr>
             <?php endforeach; ?>
+                <td><?= $p['Alamat'] ?></td>
         </tbody>
     </table>
 </body>
